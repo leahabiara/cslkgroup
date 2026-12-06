@@ -101,11 +101,13 @@ export default async (req) => {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: process.env.CONCIERGE_MODEL || 'claude-haiku-5-5', max_tokens: 500, system: [{ type: 'text', text: SYSTEM }, { type: 'text', text: 'C.S.L.K. KNOWLEDGE BASE\n\n' + KNOWLEDGE, cache_control: { type: 'ephemeral' } }], messages: msgs }),
+      body: JSON.stringify({ model: process.env.CONCIERGE_MODEL || 'claude-haiku-5-5', max_tokens: 2000, system: [{ type: 'text', text: SYSTEM }, { type: 'text', text: 'C.S.L.K. KNOWLEDGE BASE\n\n' + KNOWLEDGE, cache_control: { type: 'ephemeral' } }], messages: msgs }),
     });
     if (!r.ok) return json({ error: 'upstream' }, 502);
     const d = await r.json();
     const text = (d.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+    console.log(JSON.stringify({ stop: d.stop_reason, out: d.usage && d.usage.output_tokens, len: text.length, blocks: (d.content || []).map(c => c.type) }));
+    if (d.stop_reason === 'max_tokens' && text.length < 40) return json({ reply: 'Thank you. Could you tell me a little more about your situation?', options: [], service: null, summary: null });
     const m = text.match(/\[\[SERVICE:(growth|partnerships|expansion|narrative|review|contact)\]\]/);
     const sm = text.match(/\[\[SUMMARY:([\s\S]*?)\]\]/);
     const om = text.match(/\[\[OPTIONS:([\s\S]*?)\]\]/);
