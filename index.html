@@ -202,6 +202,13 @@ footer{padding-bottom:84px}
 .infobox.onnavy .ii{border-color:var(--gold);color:var(--gold)}
 .infobox.onnavy[open] .ii{background:var(--gold);color:var(--navy)}
 .infobox.onnavy .ib li{color:var(--ivory)}
+.cinq{display:flex;flex-direction:column;gap:10px;width:100%;margin:2px 0 6px}
+.cinq .label{margin:4px 0 2px}
+.cinq input,.cinq select{background:transparent;border:0;border-bottom:1px solid rgba(228,204,145,.5);color:#fff;font:400 16px var(--sans);padding:8px 0;border-radius:0;-webkit-appearance:none}
+.cinq select option{color:#000}
+.cinq input::placeholder{color:rgba(247,245,240,.55)}
+.cinq .goldbtn{margin:6px 0 0}
+.cst{font-size:12.5px;color:var(--gold);margin:0}
 </style></head><body><div id="bar"><a href="#home" aria-label="Home"><img src="crest.png" alt=""></a><p>C.S.L.K. GROUP<small id="barpage"></small></p><button data-menu>MENU</button></div><div id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu"><button class="x" data-close>CLOSE ×</button><nav>
 <a href="#firm" data-k="firm">The Firm <b>→</b></a><a href="#who" data-k="who">Who We Serve <b>→</b></a><a href="#capabilities" data-k="capabilities growth partnerships expansion">Capabilities <b>→</b></a><a href="#narrative" data-k="narrative">Narrative Governance <b>→</b></a><a href="#contact" data-k="contact">Contact <b>→</b></a><button class="mconc" data-concierge>Ask the Concierge <b>→</b></button></nav><a class="goldbtn" href="#contact">PRIVATE CONSULTATION</a></div><div id="page"><header class="short" id="head"><div class="gold "><div class="ribbon"><i></i><a class="crest" href="#home" aria-label="Home"><img src="crest.png" alt="C.S.L.K. crest"></a><button class="menubtn" data-menu>MENU</button></div></div><div class="ttl"><p>C.S.L.K. GROUP</p><h1 id="headtitle"></h1></div></header><main class="view" data-view="home" hidden><section class="hero"><div class="gold big"><div class="ribbon"><i></i><a class="crest" href="#home" aria-label="Home"><img src="crest.png" alt="C.S.L.K. crest"></a><button class="menubtn" data-menu>MENU</button></div></div><div class="hn"><p class="brand">C.S.L.K. GROUP</p>
 <h1><span>Perception.</span> <span>Power.</span><br><span>Precision.</span> <span>Perfection.</span></h1><p class="what">Private advisory for principals, families and the enterprises they lead.</p><a class="goldbtn" href="#contact">PRIVATE CONSULTATION</a><a class="askc" href="#concierge">Not sure where to begin? <u>Ask our concierge</u></a><a class="cue" href="#firm" aria-label="Scroll to The Firm"><span>SCROLL</span><i aria-hidden="true"></i></a></div></section>
@@ -244,17 +251,24 @@ footer{padding-bottom:84px}
 <p class="cnote">AI concierge. Please do not share confidential details here.</p></dialog><script>
 (()=>{const d=document.getElementById('conc');if(!d)return;const log=document.getElementById('clog'),f=document.getElementById('cform'),inp=document.getElementById('cin'),chips=document.getElementById('chips');
 const SV={growth:['Growth','#growth','#contact'],partnerships:['Strategic Partnerships','#partnerships','#contact'],expansion:['Market Expansion','#expansion','#contact'],narrative:['Narrative Governance','#narrative','#private'],review:['The Standing Review','#narrative','#private'],contact:['A private conversation',null,'#contact']};
-let msgs=[],busy=false;
+let msgs=[],busy=false,summ='',sent=false;
 const add=(t,c)=>{const e=document.createElement('div');e.className='cm '+c;e.textContent=t;log.appendChild(e);log.scrollTop=log.scrollHeight;return e};
-function summary(){return 'Via concierge: '+msgs.filter(m=>m.role==='user').map(m=>m.content).join(' / ').slice(0,900)}
-function rec(k){const s=SV[k];if(!s)return;const box=document.createElement('div');box.className='crec';
+function summary(){return 'Conversation: '+msgs.filter(m=>m.role==='user').map(m=>m.content).join(' / ').slice(0,900)}
+function rec(k){const s=SV[k];if(!s)return;log.querySelectorAll('.crec').forEach(e=>e.remove());const box=document.createElement('div');box.className='crec';
  box.innerHTML='<p class="label">RECOMMENDED</p><h3></h3><div class="cb"></div>';box.querySelector('h3').textContent=s[0];const cb=box.querySelector('.cb');
- const go=document.createElement('button');go.className='goldbtn';go.textContent='BEGIN A PRIVATE CONVERSATION';go.onclick=()=>{d.close();location.hash=s[2];setTimeout(()=>{const t=document.querySelector(s[2]==='#private'?'textarea[name="brief-purpose"]':'textarea[name="how-can-we-help"]');if(t&&!t.value)t.value=summary();},400)};cb.appendChild(go);
+ if(!sent){const fm=document.createElement('form');fm.className='cinq';fm.innerHTML='<p class="label">SEND YOUR INQUIRY</p><input name="n" required maxlength="120" placeholder="Name" autocomplete="name"><input name="e" type="email" required maxlength="160" placeholder="Email" autocomplete="email"><select name="c"><option>Preferred contact: Email</option><option>Preferred contact: Phone</option><option>Preferred contact: Video call</option></select><button class="goldbtn" type="submit">SEND TO THE FIRM</button><p class="cst"></p>';
+  fm.onsubmit=async e=>{e.preventDefault();const st=fm.querySelector('.cst'),b=fm.querySelector('button');
+   if(!/^https?:$/.test(location.protocol)||/claude|localhost/.test(location.hostname)){st.textContent='Preview only. Inquiries are sent once the site is live.';return}
+   b.disabled=true;st.textContent='Sending…';
+   const body=new URLSearchParams({'form-name':'inquiry','bot-field':'',name:fm.n.value,email:fm.e.value,'how-can-we-help':'Via concierge. Recommended: '+s[0]+'. '+fm.c.value+'.\n'+(summ?('Summary: '+summ+'\n'):'')+summary()});
+   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});if(!r.ok)throw 0;sent=true;fm.remove();add('Thank you. Your inquiry has been received and will be handled in confidence. The firm will respond within 48 hours.','a')}
+   catch(_){b.disabled=false;st.textContent='Something went wrong. Please email enquiries@cslkgroup.com.'}};
+  cb.appendChild(fm)}
  if(s[1]){const a=document.createElement('button');a.className='clink';a.textContent='Learn more →';a.onclick=()=>{d.close();location.hash=s[1]};cb.appendChild(a)}
  log.appendChild(box);log.scrollTop=log.scrollHeight}
 async function send(t){t=t.trim();if(!t||busy)return;busy=true;chips.hidden=true;add(t,'u');msgs.push({role:'user',content:t});inp.value='';const w=add('…','a wait');
  try{const r=await fetch('/api/concierge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs})});if(!r.ok)throw 0;const j=await r.json();
-  w.remove();if(j.reply){add(j.reply,'a');msgs.push({role:'assistant',content:j.reply})}if(j.service)rec(j.service)}
+  w.remove();if(j.reply){add(j.reply,'a');msgs.push({role:'assistant',content:j.reply})}if(j.summary)summ=j.summary;if(j.service)rec(j.service)}
  catch(_){w.remove();add('The concierge is unavailable at the moment. Please use the inquiry form and we will respond personally.','a');rec('contact')}
  finally{busy=false;inp.focus()}}
 f.addEventListener('submit',e=>{e.preventDefault();send(inp.value)});
