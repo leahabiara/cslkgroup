@@ -188,6 +188,15 @@ footer nav{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;padding:14
 .iform .goldbtn{margin:0}
 .cinline .cnote{padding:12px 0 0}
 a.askc{text-decoration:none;text-align:center}
+/* ===== footer, arranged ===== */
+@media (max-width:760px){footer{padding-left:24px;padding-right:24px}}
+footer nav:not(.legalnav){display:grid;grid-template-columns:1fr 1fr;gap:0 20px;padding:18px 0 10px}
+footer nav:not(.legalnav) a{font-size:14px;padding:10px 0;color:var(--ivory)}
+footer .legalnav{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin:0;padding:14px 0;border-top:1px solid rgba(228,204,145,.22);border-bottom:1px solid rgba(228,204,145,.22)}
+footer .legalnav a{font-size:12px;letter-spacing:.4px;padding:8px 0;color:var(--gold)}
+footer p{font-size:12px;line-height:1.9;margin:18px 0 0;opacity:.8}
+footer p a{color:inherit}
+footer{padding-bottom:84px}
 </style></head><body><div id="bar"><a href="#home" aria-label="Home"><img src="crest.png" alt=""></a><p>C.S.L.K. GROUP<small id="barpage"></small></p><button data-menu>MENU</button></div><div id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu"><button class="x" data-close>CLOSE ×</button><nav>
 <a href="#firm" data-k="firm">The Firm <b>→</b></a><a href="#who" data-k="who">Who We Serve <b>→</b></a><a href="#capabilities" data-k="capabilities growth partnerships expansion">Capabilities <b>→</b></a><a href="#narrative" data-k="narrative">Narrative Governance <b>→</b></a><a href="#contact" data-k="contact">Contact <b>→</b></a><button class="mconc" data-concierge>Ask the Concierge <b>→</b></button></nav><a class="goldbtn" href="#contact">PRIVATE CONSULTATION</a></div><div id="page"><header class="short" id="head"><div class="gold "><div class="ribbon"><i></i><a class="crest" href="#home" aria-label="Home"><img src="crest.png" alt="C.S.L.K. crest"></a><button class="menubtn" data-menu>MENU</button></div></div><div class="ttl"><p>C.S.L.K. GROUP</p><h1 id="headtitle"></h1></div></header><main class="view" data-view="home" hidden><section class="hero"><div class="gold big"><div class="ribbon"><i></i><a class="crest" href="#home" aria-label="Home"><img src="crest.png" alt="C.S.L.K. crest"></a><button class="menubtn" data-menu>MENU</button></div></div><div class="hn"><p class="brand">C.S.L.K. GROUP</p>
 <h1><span>Perception.</span> <span>Power.</span><br><span>Precision.</span> <span>Perfection.</span></h1><p class="what">Private advisory for principals, families and the enterprises they lead.</p><a class="goldbtn" href="#contact">PRIVATE CONSULTATION</a><a class="askc" href="#concierge">Not sure where to begin? <u>Ask our concierge</u></a><a class="cue" href="#firm" aria-label="Scroll to The Firm"><span>SCROLL</span><i aria-hidden="true"></i></a></div></section>
