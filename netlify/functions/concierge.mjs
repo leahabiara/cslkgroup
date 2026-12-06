@@ -101,7 +101,7 @@ export default async (req) => {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: process.env.CONCIERGE_MODEL || 'claude-haiku-5-5', max_tokens: 2000, system: [{ type: 'text', text: SYSTEM }, { type: 'text', text: 'C.S.L.K. KNOWLEDGE BASE\n\n' + KNOWLEDGE, cache_control: { type: 'ephemeral' } }], messages: msgs }),
+      body: JSON.stringify({ model: process.env.CONCIERGE_MODEL || 'claude-sonnet-5-5', max_tokens: 2000, system: [{ type: 'text', text: SYSTEM }, { type: 'text', text: 'C.S.L.K. KNOWLEDGE BASE\n\n' + KNOWLEDGE, cache_control: { type: 'ephemeral' } }], messages: msgs }),
     });
     if (!r.ok) return json({ error: 'upstream' }, 502);
     const d = await r.json();
