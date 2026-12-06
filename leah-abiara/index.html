@@ -295,7 +295,7 @@ function rec(k){const s=SV[k];if(!s)return;log.querySelectorAll('.crec').forEach
  log.appendChild(box);log.scrollTop=log.scrollHeight}
 async function send(t){t=t.trim();if(!t||busy)return;busy=true;chips.hidden=true;add(t,'u');msgs.push({role:'user',content:t});inp.value='';const w=add('…','a wait');
  try{const r=await fetch('/api/concierge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs})});if(!r.ok)throw 0;const j=await r.json();
-  w.remove();if(j.reply){add(j.reply,'a');msgs.push({role:'assistant',content:j.reply})}if(j.summary)summ=j.summary;if(j.service)rec(j.service)}
+  w.remove();if(j.reply){add(j.reply,'a');msgs.push({role:'assistant',content:j.reply})}if(j.summary)summ=j.summary;if(j.service)rec(j.service);if(!j.reply&&!j.service){add('Thank you. The best next step is a private conversation with the firm.','a');rec('contact')}}
  catch(_){w.remove();add('The concierge is unavailable at the moment. Please use the inquiry form and we will respond personally.','a');rec('contact')}
  finally{busy=false;inp.focus()}}
 f.addEventListener('submit',e=>{e.preventDefault();send(inp.value)});

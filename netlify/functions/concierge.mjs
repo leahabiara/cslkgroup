@@ -81,7 +81,9 @@ export default async (req) => {
     const m = text.match(/\[\[SERVICE:(growth|partnerships|expansion|narrative|review|contact)\]\]/);
     const sm = text.match(/\[\[SUMMARY:([\s\S]*?)\]\]/);
     const reply = text.replace(/\[\[SERVICE:[a-z]+\]\]/g, '').replace(/\[\[SUMMARY:[\s\S]*?\]\]/g, '').trim();
-    return json({ reply, service: m ? m[1] : null, summary: sm ? sm[1].trim().slice(0, 400) : null });
+    const svc = m ? m[1] : null;
+    const out = reply || (svc ? 'Thank you. Based on what you describe, here is where we can help.' : 'Thank you. The best next step is a private conversation with the firm.');
+    return json({ reply: out, service: svc || (reply ? null : 'contact'), summary: sm ? sm[1].trim().slice(0, 400) : null });
   } catch {
     return json({ error: 'upstream' }, 502);
   }
