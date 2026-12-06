@@ -291,7 +291,7 @@ function rec(k){const s=SV[k];if(!s)return;log.querySelectorAll('.crec').forEach
    if(!/^https?:$/.test(location.protocol)||/claude|localhost/.test(location.hostname)){st.textContent='Preview only. Inquiries are sent once the site is live.';return}
    b.disabled=true;st.textContent='Sending…';
    const body=new URLSearchParams({'form-name':'inquiry','bot-field':'',name:fm.n.value,email:fm.e.value,'how-can-we-help':'Via concierge. Recommended: '+s[0]+'. '+fm.c.value+'.\n'+(summ?('Brief:\n'+summ.split(' | ').join('\n')+'\n\n'):'')+summary()});
-   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});if(!r.ok)throw 0;sent=true;fm.remove();add('Thank you. Your inquiry has been received and will be handled in confidence. The firm will respond within 48 hours.','a')}
+   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});if(!r.ok)throw 0;sent=true;fm.remove();add('Thank you. Your inquiry has been received and will be handled in confidence. We will respond within 48 hours.','a');f.style.display='none';if(chips)chips.innerHTML='';const cb=document.createElement('button');cb.type='button';cb.className='goldbtn';cb.style.margin='14px 0';cb.textContent='CLOSE';cb.onclick=()=>d.close();log.appendChild(cb);log.scrollTop=log.scrollHeight}
    catch(_){b.disabled=false;st.textContent='Something went wrong. Please email enquiries@cslkgroup.com.'}};
   cb.appendChild(fm)}
  if(s[1]){const a=document.createElement('button');a.className='clink';a.textContent='Learn more →';a.onclick=()=>{d.close();go(s[1].slice(1),true)};cb.appendChild(a)}
