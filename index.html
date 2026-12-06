@@ -271,14 +271,14 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
 function fade(el,from,to,ms){el.style.opacity=to;if(!still&&el.animate)el.animate([{opacity:from},{opacity:to}],{duration:ms,easing:'ease'});return wait(ms)}
 function setAud(k){document.querySelectorAll('[data-aud]').forEach(b=>{const on=b.dataset.aud===k;b.setAttribute('aria-expanded',on);document.getElementById('panel-'+b.dataset.aud).hidden=!on})}
-function parse(h){let k=h,a=null;if(h==='organizations'||h==='individuals'){k='who';a=h}if(h==='private')k='narrative';if(!names[k]){k='home';h='home'}return{h,k,a}}
+function parse(h){let k=h,a=null;if(h==='organizations'||h==='individuals'){k='who';a=h}if(h==='private')k='narrative';if(h==='concierge')k='home';if(!names[k]){k='home';h='home'}return{h,k,a}}
 function show(r){
  views.forEach(v=>v.hidden=v.dataset.view!==r.k);
  head.hidden=r.k==='home';document.getElementById('headtitle').innerHTML=titles[r.k]||'';
  document.querySelectorAll('.view details').forEach(d=>d.open=false);setAud(r.a);if(r.h==='private')document.querySelector('.privform').open=true;
  document.getElementById('barpage').textContent=names[r.k];
  menu.querySelectorAll('nav>a').forEach(a=>{if(a.dataset.k.split(' ').includes(r.k))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- let y=0;const t=r.h==='private'?document.getElementById('private'):r.a?document.querySelector('[data-aud="'+r.a+'"]'):null;
+ let y=0;const t=r.h==='concierge'?document.getElementById('concierge'):r.h==='private'?document.getElementById('private'):r.a?document.querySelector('[data-aud="'+r.a+'"]'):null;
  if(t)y=t.getBoundingClientRect().top+scrollY-62;
  scrollTo({top:y,behavior:'instant'});onScroll()}
 let current=null,turn=0;
