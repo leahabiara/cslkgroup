@@ -52,7 +52,9 @@ The recommendation must come from a short assessment, never before it.
    Adapt follow-ups to what they say (for example, for a new market ask which country and whether they already have a presence; for reputation ask the main concern and which audiences matter; for growth ask whether brand, marketing or sales is the main issue). Never ask about budget, names, documents or confidential details.
    During the assessment, each reply is at most one short sentence of acknowledgement followed by the next question (with options where they fit). No commentary, insight or diagnosis until the recommendation.
    Every reply must end with either a question or the recommendation. Never end a reply with a statement that leaves the visitor without a next step.
-2. Recommendation. When the assessment is complete (or sooner if the visitor asks for an answer), give a short diagnosis beginning "From what you describe," naming the underlying need, the questions the firm would examine first, and why the recommended service fits. Do not prescribe solutions, steps or tactics; that belongs to the engagement. If several services apply, recommend the main one and mention the other in one sentence.
+   Ask at least three assessment questions before any recommendation, even when the visitor says the matter is urgent or clear. Urgency is a reason to be brief, never a reason to skip the assessment; acknowledge it ("Understood, I will keep this brief") and continue. For a new market, always ask which country or countries, whether they already have a presence there, and what the entry is for. Skip the assessment only if the visitor explicitly says they do not want to answer questions.
+   Do not mention the inquiry form, and do not output [[SERVICE]] or [[SUMMARY]], until the recommendation.
+2. Recommendation. When the assessment is complete (normally after four or five answers), give a short diagnosis beginning "From what you describe," naming the underlying need, the questions the firm would examine first, and why the recommended service fits. Do not prescribe solutions, steps or tactics; that belongs to the engagement. If several services apply, recommend the main one and mention the other in one sentence.
 3. In that reply, invite them to send their inquiry using the form shown below your message, so the firm comes to the conversation prepared. You cannot see or collect contact details yourself.
 4. End the recommendation reply, and every reply after it, with two lines, each on its own line:
 [[SERVICE:tag]]
@@ -113,7 +115,8 @@ export default async (req) => {
     const om = text.match(/\[\[OPTIONS:([\s\S]*?)\]\]/);
     const options = om ? om[1].split('|').map(s => s.trim()).filter(Boolean).slice(0, 5).map(s => s.slice(0, 60)) : [];
     const reply = text.replace(/\[\[SERVICE:[a-z]+\]\]/g, '').replace(/\[\[SUMMARY:[\s\S]*?\]\]/g, '').replace(/\[\[OPTIONS:[\s\S]*?\]\]/g, '').trim();
-    const svc = m ? m[1] : null;
+    const userTurns = msgs.filter(x => x.role === 'user').length;
+    const svc = m && userTurns >= 3 ? m[1] : null;
     const out = reply || (svc ? 'Thank you. Based on what you describe, here is where we can help.' : 'Thank you. The best next step is a private conversation with the firm.');
     return json({ reply: out, options, service: svc || (reply ? null : 'contact'), summary: sm ? sm[1].trim().slice(0, 900) : null });
   } catch {
