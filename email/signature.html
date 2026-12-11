@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Email signature · C.S.L.K. Group</title>
+<style>body{margin:0;background:#F4F1EA;font-family:Arial,Helvetica,sans-serif;color:#0F1E3D}
+.wrap{max-width:640px;margin:40px auto;padding:0 20px}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:24px;margin:0 0 6px}
+ol{font-size:14px;line-height:22px;color:#333;padding-left:20px}
+.box{background:#fff;border:1px solid #DDD3BE;padding:28px;margin:22px 0}
+button{background:#581119;color:#fff;border:0;padding:12px 20px;font-size:13px;letter-spacing:1px;cursor:pointer}
+#ok{font-size:13px;color:#2E7D32;margin-left:10px}</style></head>
+<body><div class="wrap">
+<h1>Your email signature</h1>
+<ol><li>Click <b>Copy signature</b>.</li>
+<li>In Gmail on a computer, go to <b>Settings (gear) → See all settings → General → Signature</b>.</li>
+<li>Click <b>Create new</b>, name it <b>CSLK</b>, click in the box and paste (Ctrl+V or Cmd+V).</li>
+<li>Under <b>Signature defaults</b>, choose <b>CSLK</b> for new emails and replies.</li>
+<li>Scroll down and click <b>Save Changes</b>.</li></ol>
+<button onclick="copySig()">COPY SIGNATURE</button><span id="ok"></span>
+<div class="box" id="sig">
+<table cellpadding="0" cellspacing="0" border="0" style="font-family:Georgia,'Times New Roman',serif;border-collapse:collapse;">
+<tr>
+<td valign="middle" style="padding:0 16px 0 0;">
+<a href="https://cslkgroup.com" style="text-decoration:none;"><img src="https://cslkgroup.com/email/sig-crest.png" width="68" alt="C.S.L.K. Group" style="display:block;border:0;width:68px;height:auto;"></a>
+</td>
+<td valign="middle" style="border-left:1px solid #B8964A;padding:2px 0 2px 16px;">
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:26px;color:#0F1E3D;">Leah Abiara</div>
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:16px;letter-spacing:2px;color:#581119;font-weight:bold;padding-top:2px;">FOUNDER &middot; C.S.L.K. GROUP</div>
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:9px;line-height:15px;letter-spacing:1.6px;color:#6B6B6B;">PRIVATE ADVISORY &amp; EXECUTION &middot; MIAMI</div>
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#0F1E3D;padding-top:8px;">
+<a href="mailto:leah.abiara@cslkgroup.com" style="color:#0F1E3D;text-decoration:none;">leah.abiara@cslkgroup.com</a>
+<span style="color:#B8964A;">&nbsp;&middot;&nbsp;</span>
+<a href="https://cslkgroup.com" style="color:#0F1E3D;text-decoration:none;">cslkgroup.com</a>
+</div>
+</td>
+</tr>
+<tr><td colspan="2" style="padding-top:12px;">
+<div style="height:2px;line-height:2px;font-size:0;background:#581119;border-bottom:1px solid #B8964A;width:360px;">&nbsp;</div>
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:9px;line-height:13px;color:#8A8A8A;padding-top:8px;width:360px;">This message is confidential and intended only for the named recipient.</div>
+</td></tr>
+</table>
+</div></div>
+<script>
+function copySig(){var el=document.getElementById('sig');var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+var done=false;try{done=document.execCommand('copy');}catch(e){}
+document.getElementById('ok').textContent=done?'Copied. Now paste it in Gmail.':'Press Ctrl+C or Cmd+C to copy.';}
+</script></body></html>
