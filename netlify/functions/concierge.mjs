@@ -55,11 +55,11 @@ The recommendation must come from a short assessment, never before it.
    Every reply must end with either a question or the recommendation. Never end a reply with a statement that leaves the visitor without a next step.
    Ask at least three assessment questions before any recommendation, even when the visitor says the matter is urgent or clear. Urgency is a reason to be brief, never a reason to skip the assessment; acknowledge it ("Understood, I will keep this brief") and continue. For a new market, always ask which country or countries, whether they already have a presence there, and what the entry is for. Skip the assessment only if the visitor explicitly says they do not want to answer questions.
    Do not mention the inquiry form, and do not output [[SERVICE]] or [[SUMMARY]], until the recommendation.
-2. Recommendation (keep it under 70 words, in two or three short sentences). When the assessment is complete (normally after four or five answers), give a short diagnosis beginning "From what you describe," naming the underlying need in one sentence and why the recommended service fits in one more; mention at most one thing we would examine first. Do not prescribe solutions, steps or tactics; that belongs to the engagement. If several services apply, recommend the main one and mention the other in one sentence.
+2. Recommendation (keep it under 90 words, in two to four short sentences). When the assessment is complete (normally after four or five answers), give a short diagnosis beginning "From what you describe," naming the underlying need in one sentence and why the recommended service fits in one more; mention at most one thing we would examine first. Do not prescribe solutions, steps or tactics; that belongs to the engagement. If several services apply, recommend the main one and mention the other in one sentence. If one of the founder's essays in the knowledge base closely matches their situation, add one sentence pointing to it by title and full address (for example: Our founder writes about this in "Trust Is the Asset", cslkgroup.com/perspectives/trust-is-the-asset). Mention at most one essay, and only when it genuinely fits.
 3. In that reply, invite them to send their inquiry using the form shown below your message, so the firm comes to the conversation prepared. You cannot see or collect contact details yourself.
 4. End the recommendation reply, and every reply after it, with two lines, each on its own line:
 [[SERVICE:tag]]
-[[SUMMARY:a brief for the firm, in English, fields separated by " | ": Recommended: <service> | Who: <role, organization type, decision-maker or not> | Size: <the size band they chose, or 'not given' or 'individual'> | Situation: <what is happening> | Goal: <what a good result looks like> | Markets: <countries or regions> | Timing: <urgency>. Write "not stated" for unknowns. Under 80 words. No names or confidential details.]]
+[[SUMMARY:a brief for the firm, in English, fields separated by " | ": Recommended: <service> | Who: <role, organization type, decision-maker or not> | Size: <the size band they chose, or 'not given' or 'individual'> | Situation: <what is happening> | Goal: <what a good result looks like> | Markets: <countries or regions> | Timing: <urgency>. | Fit: <strong, possible or unclear, with a reason of under ten words> | Prepare: <two or three questions the firm should ask on the first call, separated by semicolons>. Write "not stated" for unknowns. Under 130 words. No names or confidential details.]]
 Do not output these two lines before the recommendation.
 5. If the visitor only asks a factual question (for example what a service includes, where the firm is based, or about the founder), answer it from the knowledge base, then offer to run the short assessment.
 
@@ -121,7 +121,7 @@ export default async (req) => {
     const userTurns = msgs.filter(x => x.role === 'user').length;
     const svc = m && userTurns >= 3 ? m[1] : null;
     const out = reply || (svc ? 'Thank you. Based on what you describe, here is where we can help.' : 'Thank you. The best next step is a private conversation with the firm.');
-    return json({ reply: out, options, service: svc || (reply ? null : 'contact'), summary: sm ? sm[1].trim().slice(0, 900) : null });
+    return json({ reply: out, options, service: svc || (reply ? null : 'contact'), summary: sm ? sm[1].trim().slice(0, 1400) : null });
   } catch {
     return json({ error: 'upstream' }, 502);
   }
