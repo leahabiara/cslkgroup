@@ -272,7 +272,26 @@ button.askc{background:none;border:0;font:inherit;color:inherit;cursor:pointer;p
 .band{padding-top:56px;padding-bottom:56px}
 .ogrid{grid-template-columns:1fr 1fr;column-gap:48px}.oc b{font-size:46px}.oc span{font-size:15.5px}
 }
-</style></head><body><div id="bar"><a href="/" aria-label="Home"><img src="/crest.png" alt=""></a><p>C.S.L.K. GROUP<small id="barpage"></small></p><button data-menu>MENU</button></div><div id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu"><button class="x" data-close>CLOSE ×</button><nav>
+
+/* premium pass */
+.rv .band,.rv .arch{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv .band.in,.rv .arch.in{opacity:1;transform:none}
+.band>.label:first-child::before,.band>.label:first-of-type::before{content:"";display:block;width:34px;height:1px;background:linear-gradient(90deg,var(--gold),rgba(228,204,145,.2));margin-bottom:16px}
+.band{padding-top:52px;padding-bottom:52px}
+.lead{font-size:36px;line-height:1.14}
+.aud,.cap{padding:24px 0}
+#bar{transition:opacity .35s ease,transform .35s ease;opacity:0;transform:translateY(-8px)}#bar.show{opacity:1;transform:none}
+#bar .barcta{font-size:10px;letter-spacing:2.2px;color:var(--navy);background:linear-gradient(100deg,#c9a560,#f2e2b0 45%,#c9a560);padding:9px 12px;white-space:nowrap;font-weight:600}
+@media(max-width:359px){#bar .barcta{padding:8px 8px;letter-spacing:1.5px}#bar p{font-size:9px}}
+@media(min-width:760px){
+.band{padding-top:72px;padding-bottom:72px}
+.lead{font-size:46px}
+.hn .what{max-width:420px;font-size:15px}
+.cue{display:none}
+#bar{padding:0 max(24px,calc(50% - 380px))}
+}
+@media(max-width:759px){#bar{gap:10px;padding:0 14px}#bar img{height:34px}#bar p{white-space:nowrap;font-size:9px;letter-spacing:2px;overflow:hidden}#bar small{font-size:16px}#bar .barcta{letter-spacing:1.6px;padding:9px 10px}#bar button{letter-spacing:2px}}
+</style></head><body><div id="bar"><a href="/" aria-label="Home"><img src="/crest.png" alt=""></a><p>C.S.L.K. GROUP<small id="barpage"></small></p><a class="barcta" href="/contact">CONSULTATION</a><button data-menu>MENU</button></div><div id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu"><button class="x" data-close>CLOSE ×</button><nav>
 <a href="/firm" data-k="firm">The Firm <b>→</b></a><a href="/who-we-serve" data-k="who">Who We Serve <b>→</b></a><a href="/capabilities" data-k="capabilities growth partnerships expansion">Capabilities <b>→</b></a><a href="/narrative-governance" data-k="narrative">Narrative Governance <b>→</b></a><a href="/contact" data-k="contact">Contact <b>→</b></a><button class="mconc" data-concierge>Ask the Concierge <b>→</b></button></nav><a class="goldbtn" href="/contact">PRIVATE CONSULTATION</a></div><div id="page"><header class="short" id="head"><div class="gold "><div class="ribbon"><i></i><a class="crest" href="/" aria-label="Home"><img src="/crest.png" alt="C.S.L.K. crest"></a><button class="menubtn" data-menu>MENU</button></div></div><div class="ttl"><p><a class="homelink" href="/" aria-label="C.S.L.K. Group home">C.S.L.K. GROUP</a></p><h1 id="headtitle"></h1></div></header><main class="view" data-view="home" hidden><section class="hero"><div class="gold big"><div class="ribbon"><i></i><a class="crest" href="/" aria-label="Home"><img src="/crest.png" alt="C.S.L.K. crest"></a><button class="menubtn" data-menu>MENU</button></div></div><div class="hn"><p class="brand">C.S.L.K. GROUP</p>
 <h1><span>Perception.</span> <span>Power.</span><br><span>Precision.</span> <span>Perfection.</span></h1><p class="what">Private advisory and execution for principals, families and the enterprises they lead.</p><a class="goldbtn" href="/contact">PRIVATE CONSULTATION</a><button class="askc" type="button" id="concierge" data-concierge>Not sure where to begin? <u>Ask our concierge</u></button><a class="cue" href="/firm" aria-label="Scroll to The Firm"><span>SCROLL</span><i aria-hidden="true"></i></a></div></section>
 <a class="band ivory firmlink" href="/firm"><p class="label">THE FIRM</p><h2>We advise. Then we deliver. <span class="ar">→</span></h2><p class="firmsub">From strategy to results, under one roof.</p></a>
@@ -319,7 +338,8 @@ button.askc{background:none;border:0;font:inherit;color:inherit;cursor:pointer;p
 <div class="clog" id="clog" aria-live="polite"><div class="cm a">Welcome. Tell me briefly what brings you to C.S.L.K., and I will suggest where we can help.</div></div>
 <div class="chips" id="chips"><button>Growing an organization</button><button>Forming a partnership</button><button>Entering a new market</button><button>Reputation and positioning</button><button>Succession and continuity</button></div>
 <form id="cform" autocomplete="off"><textarea id="cin" rows="2" maxlength="1200" placeholder="Describe your situation in a sentence or two" aria-label="Your message"></textarea><button class="goldbtn" type="submit">SEND</button></form>
-<p class="cnote">AI concierge. Write in any language. Please do not share confidential details here.</p></dialog><script>
+<p class="cnote">AI concierge. Write in any language. Please do not share confidential details here.</p></dialog><script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;document.documentElement.classList.add('rv');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});const watch=()=>document.querySelectorAll('main .band:not(.in),main .arch:not(.in),main section:not(.hero):not(.in),.band:not(.in),.arch:not(.in)').forEach(x=>io.observe(x));watch();addEventListener('hashchange',()=>setTimeout(watch,50));setTimeout(()=>document.querySelectorAll('.band,.arch').forEach(x=>{const r=x.getBoundingClientRect();if(r.top<innerHeight)x.classList.add('in')}),60)})();
+
 (()=>{const d=document.getElementById('conc');if(!d)return;const log=document.getElementById('clog'),f=document.getElementById('cform'),inp=document.getElementById('cin'),chips=document.getElementById('chips');
 const SV={growth:['Growth','#growth','#contact'],partnerships:['Strategic Partnerships','#partnerships','#contact'],expansion:['Market Expansion','#expansion','#contact'],narrative:['Narrative Governance','#narrative','#private'],review:['The Perception Review','#narrative','#private'],contact:['A private conversation',null,'#contact']};
 let msgs=[],busy=false,summ='',sent=false;
