@@ -293,7 +293,22 @@ button.askc{background:none;border:0;font:inherit;color:inherit;cursor:pointer;p
 @media(max-width:759px){#bar{gap:10px;padding:0 14px}#bar img{height:34px}#bar p{white-space:nowrap;font-size:9px;letter-spacing:2px;overflow:hidden}#bar small{font-size:16px}#bar .barcta{letter-spacing:1.6px;padding:9px 10px}#bar button{letter-spacing:2px}}
 
 :root{color-scheme:only light}
-</style></head><body><div id="bar"><a href="/" aria-label="Home"><img src="/crest.png" alt=""></a><p>C.S.L.K. GROUP<small id="barpage"></small></p><a class="barcta" href="/contact">CONSULTATION</a><button data-menu>MENU</button></div><div id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu"><button class="x" data-close>CLOSE ×</button><nav>
+
+/* UX pass: progress, back to top, thank-you, menu */
+#prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:12;background:linear-gradient(90deg,#c9a560,#f2e2b0,#c9a560);transform:scaleX(0);transform-origin:0 50%;transition:transform .12s linear;pointer-events:none}
+#totop{position:fixed;right:18px;bottom:22px;z-index:11;width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,165,96,.85);background:rgba(16,27,51,.88);color:#e4cc91;font-size:18px;line-height:1;cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s ease,transform .3s ease;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#totop.show{opacity:1;transform:none;pointer-events:auto}
+#totop:focus-visible{outline:2px solid #e4cc91;outline-offset:3px}
+dialog[open]~#totop,body:has(#menu:not([hidden])) #totop{opacity:0;pointer-events:none}
+.thanks{padding:8px 0 4px;outline:none;animation:tin .6s ease both}
+.thanks ol{list-style:none;counter-reset:t;margin:18px 0 22px;padding:0}
+.thanks li{counter-increment:t;position:relative;padding:14px 0 14px 44px;border-top:1px solid rgba(88,17,25,.18);font-size:15.5px;line-height:1.6}
+.thanks li:before{content:counter(t);position:absolute;left:0;top:13px;width:28px;height:28px;border:1px solid #c9a560;border-radius:50%;text-align:center;line-height:27px;font-size:13px;color:#8a6a2e}
+.thanks .tlink{display:inline-block;margin-top:6px;font-size:14px;letter-spacing:.3px;border-bottom:1px solid #c9a560;padding-bottom:2px}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#menu .goldbtn{margin-top:auto}
+@media (prefers-reduced-motion: reduce){#prog,#totop,.thanks{transition:none;animation:none}}
+</style></head><body><div id="prog" aria-hidden="true"></div><button id="totop" type="button" aria-label="Back to top">↑</button><div id="bar"><a href="/" aria-label="Home"><img src="/crest.png" alt=""></a><p>C.S.L.K. GROUP<small id="barpage"></small></p><a class="barcta" href="/contact">CONSULTATION</a><button data-menu>MENU</button></div><div id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu"><button class="x" data-close>CLOSE ×</button><nav>
 <a href="/firm" data-k="firm">The Firm <b>→</b></a><a href="/who-we-serve" data-k="who">Who We Serve <b>→</b></a><a href="/capabilities" data-k="capabilities growth partnerships expansion">Capabilities <b>→</b></a><a href="/narrative-governance" data-k="narrative">Narrative Governance <b>→</b></a><a href="/contact" data-k="contact">Contact <b>→</b></a><button class="mconc" data-concierge>Ask the Concierge <b>→</b></button></nav><a class="goldbtn" href="/contact">PRIVATE CONSULTATION</a></div><div id="page"><header class="short" id="head"><div class="gold "><div class="ribbon"><i></i><a class="crest" href="/" aria-label="Home"><img src="/crest.png" alt="C.S.L.K. crest"></a><button class="menubtn" data-menu>MENU</button></div></div><div class="ttl"><p><a class="homelink" href="/" aria-label="C.S.L.K. Group home">C.S.L.K. GROUP</a></p><h1 id="headtitle"></h1></div></header><main class="view" data-view="home" hidden><section class="hero"><div class="gold big"><div class="ribbon"><i></i><a class="crest" href="/" aria-label="Home"><img src="/crest.png" alt="C.S.L.K. crest"></a><button class="menubtn" data-menu>MENU</button></div></div><div class="hn"><p class="brand">C.S.L.K. GROUP</p>
 <h1><span>Perception.</span> <span>Power.</span><br><span>Precision.</span> <span>Perfection.</span></h1><p class="what">Private advisory and execution for principals, families and the enterprises they lead.</p><a class="goldbtn" href="/contact">PRIVATE CONSULTATION</a><button class="askc" type="button" id="concierge" data-concierge>Not sure where to begin? <u>Ask our concierge</u></button><a class="cue" href="/firm" aria-label="Scroll to The Firm"><span>SCROLL</span><i aria-hidden="true"></i></a></div></section>
 <a class="band ivory firmlink" href="/firm"><p class="label">THE FIRM</p><h2>We advise. Then we deliver. <span class="ar">→</span></h2><p class="firmsub">From strategy to results, under one roof.</p></a>
@@ -413,10 +428,10 @@ async function go(h,push){
  // The old page stays on screen and dissolves into the new one, so there is never an empty frame.
  if(still||!document.startViewTransition){show(r);return}
  await document.startViewTransition(()=>show(r)).finished.catch(()=>{})}
-function onScroll(){const h=head.hidden?document.querySelector('.view:not([hidden]) .hero'):head;bar.classList.toggle('show',!!h&&scrollY>h.offsetHeight-56)}
+function onScroll(){{const v=document.querySelector('.view:not([hidden])'),dh=document.documentElement.scrollHeight-innerHeight,pr=document.getElementById('prog'),tt=document.getElementById('totop');const longp=dh>innerHeight*1.2;pr.style.transform='scaleX('+(longp&&dh>0?Math.min(1,scrollY/dh):0)+')';tt.classList.toggle('show',scrollY>innerHeight*1.5)}const h=head.hidden?document.querySelector('.view:not([hidden]) .hero'):head;bar.classList.toggle('show',!!h&&scrollY>h.offsetHeight-56)}
 history.scrollRestoration='manual';
 const fromUrl=()=>{const h=keyFromUrl();if(h!==current)go(h,false)};
-addEventListener('popstate',fromUrl);addEventListener('hashchange',fromUrl);addEventListener('scroll',onScroll,{passive:true});
+document.getElementById('totop').addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));addEventListener('popstate',fromUrl);addEventListener('hashchange',fromUrl);addEventListener('scroll',onScroll,{passive:true});
 // keep the thing under the finger exactly where it is while content above it changes
 function hold(el,change){const t=el.getBoundingClientRect().top;change();scrollBy({top:el.getBoundingClientRect().top-t,behavior:'instant'});onScroll()}
 function grow(el,open){if(still||!el.animate)return Promise.resolve();const h=el.scrollHeight;el.style.overflow='hidden';
@@ -441,7 +456,7 @@ document.querySelectorAll('form[data-netlify]').forEach(f=>f.addEventListener('s
  if(!/^https?:$/.test(location.protocol)||/claude|localhost/.test(location.hostname)){st.textContent='Preview only. Inquiries are sent once the site is live.';return}
  btn.disabled=true;st.textContent='Sending…';
  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
-  if(!r.ok)throw 0;f.reset();st.textContent=f.dataset.ok||'Thank you. Your inquiry has been received and will be handled in confidence.'}
+  if(!r.ok)throw 0;if(f.name!=='newsletter'){const nm=((new FormData(f).get('name')||'')+'').trim().split(/\s+/)[0];const t=document.createElement('div');t.className='thanks';t.setAttribute('role','status');t.setAttribute('tabindex','-1');t.innerHTML='<p class="label">RECEIVED IN CONFIDENCE</p><h2 class="lead">Thank you'+(nm?', '+nm.replace(/[<>&"]/g,''):'')+'.</h2><p class="sub">Here is what happens next.</p><ol><li><b>Personal review.</b> Your inquiry is read by the founder, not a team inbox.</li><li><b>A reply within 48 hours</b> from inquiries@cslkgroup.com.</li><li><b>A private conversation</b> at a time that suits you.</li></ol><a class="tlink" href="/perspectives">While you wait, read our Perspectives →</a>';f.replaceWith(t);t.focus({preventScroll:true});t.scrollIntoView({behavior:'smooth',block:'center'});return}f.reset();st.textContent=f.dataset.ok||'Thank you. Your inquiry has been received and will be handled in confidence.'}
  catch(_){st.textContent='Something went wrong. Please email inquiries@cslkgroup.com.'}finally{btn.disabled=false}}));
 const AUD=["Heads of State", "Government Leaders", "Royal Households", "Private Principals", "Family Offices", "Public Figures", "Institutions"];let i=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 async function slide(n){const el=document.getElementById('audname');i=(i+n)%AUD.length;await fade(el,1,0,450);el.textContent=AUD[i];await fade(el,0,1,550);el.style.opacity=''}
