@@ -27,6 +27,14 @@ const COPY = {
       'Please do not send confidential documents by email. Specifics are best discussed in a private conversation.',
     ],
   },
+  overview: {
+    subject: 'The C.S.L.K. Group overview',
+    body: [
+      'Thank you for your interest in C.S.L.K. Group.',
+      'As requested, our one-page firm overview is below.',
+      'If you would like to discuss a matter in confidence, you may reply to this email.',
+    ],
+  },
   newsletter: {
     subject: 'Welcome to C.S.L.K. Perspectives',
     body: [
@@ -120,6 +128,7 @@ export const handler = async (event) => {
       ];
       if (BOOKING_URL) { body.push('If you would like to choose a time now, you may book a private call.'); button = { href: BOOKING_URL, label: 'BOOK A PRIVATE CALL' }; }
     }
+    if (form === 'overview') button = { href: 'https://cslkgroup.com/CSLK-Group-Overview.pdf', label: 'DOWNLOAD THE OVERVIEW' };
     const text = `${greet.replace(/&[a-z#0-9]+;/g, '')}\n\n${body.join('\n\n')}${button ? `\n\n${button.href}` : ''}\n\nWith regards,\nC.S.L.K. Group\nMiami · cslkgroup.com`;
     const send = (payload) => fetch('https://api.resend.com/emails', {
       method: 'POST',
