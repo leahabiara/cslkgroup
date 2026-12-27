@@ -374,9 +374,9 @@ dialog[open]~#totop,body:has(#menu:not([hidden])) #totop{opacity:0;pointer-event
 const SV={growth:['Growth','#growth','#contact'],partnerships:['Strategic Partnerships','#partnerships','#contact'],expansion:['Market Expansion','#expansion','#contact'],narrative:['Narrative Governance','#narrative','#private'],review:['The Perception Review','#narrative','#private'],contact:['A private conversation',null,'#contact']};
 let msgs=[],busy=false,summ='',sent=false;
 const BOOK="",CONSULT="https://book.stripe.com/dRmeVd1gofBfcrXa283Ru01",FEE="$2,500",INLINE=true;
-const LNK=/(?:https?:\/\/)?(?:www\.)?cslkgroup\.com(\/perspectives\/[a-z-]+)/g;
+const LNK=/(?:["“]([^"“”]{2,80})["”][,:]?\s*)?(?:https?:\/\/)?(?:www\.)?cslkgroup\.com(\/perspectives\/[a-z-]+)/g;
 const add=(t,c)=>{const e=document.createElement('div');e.className='cm '+c;
- if(c==='a'){let i=0,m;LNK.lastIndex=0;while((m=LNK.exec(t))){e.appendChild(document.createTextNode(t.slice(i,m.index)));const pth=m[1],a=document.createElement('a');a.href=pth;a.textContent='cslkgroup.com'+pth;a.onclick=ev=>{const k=typeof keyFromHref==='function'?keyFromHref(pth):null;if(k){ev.preventDefault();d.close();go(k,true)}};e.appendChild(a);i=m.index+m[0].length}e.appendChild(document.createTextNode(t.slice(i)))}
+ if(c==='a'){let i=0,m;LNK.lastIndex=0;while((m=LNK.exec(t))){e.appendChild(document.createTextNode(t.slice(i,m.index)));const pth=m[2],a=document.createElement('a');a.href=pth;a.textContent=m[1]?'“'+m[1]+'” →':'cslkgroup.com'+pth;a.onclick=ev=>{const k=typeof keyFromHref==='function'?keyFromHref(pth):null;if(k){ev.preventDefault();d.close();go(k,true)}};e.appendChild(a);i=m.index+m[0].length;if(m[1]&&t[i]==='.')i++}e.appendChild(document.createTextNode(t.slice(i)))}
  else e.textContent=t;
  log.appendChild(e);log.scrollTop=log.scrollHeight;return e};
 function summary(){return 'Conversation: '+msgs.filter(m=>m.role==='user').map(m=>m.content).join(' / ').slice(0,900)}
